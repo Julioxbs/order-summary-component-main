@@ -1,0 +1,158 @@
+:root {
+	/* Primary */
+	--blue-100: hsl(225, 100%, 94%);
+	--blue-700: hsl(245, 75%, 52%);
+	--blue-700-hover: hsl(245, 72%, 59%);
+
+	/* Neutral */
+	--blue-50: hsl(225, 100%, 98%);
+	--gray-600: hsl(224, 23%, 55%);
+	--blue-950: hsl(223, 47%, 23%);
+    --shadow: hsla(216, 61%, 5%, 0.28);
+
+    --font-family: "Red Hat Display", sans-serif;
+}
+
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    font-family: var(--font-family);
+    background: var(--blue-100);
+    font-size: 16px;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-image: url("./images/pattern-background-desktop.svg");
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    background-position: top center;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--blue-700);
+    font-weight: 700;
+    transition: color 180ms ease;
+}
+
+a:hover {
+    color: var(--blue-700-hover);
+    text-decoration: none;
+}
+
+.content {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.order-card {
+    width: min(100%, 450px);
+    background: white;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px var(--shadow);
+}
+
+.order-card img {
+    border-radius: 12px 12px 0 0;
+}
+
+.order-summary {
+    padding: 24px 48px;
+    display: flex;
+    flex-direction: column;
+}
+
+.order-summary h1 {
+    color: var(--blue-950);
+    font-weight: 900;
+}
+
+.order-summary .description {
+    color: var(--gray-600);
+    line-height: 1.5;
+}
+
+.order-summary .price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 0px 1px var(--shadow);
+    padding: 15px;
+    border-radius: 15px;
+    margin: 24px 0;
+    background: var(--blue-50);
+}
+
+.order-summary .price div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.annual-plan {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.annual-plan .plan-name {
+    font-weight: 900;
+    color: var(--blue-950);
+}
+
+.annual-plan span {
+    color: var(--gray-600);
+}
+
+button {
+    margin-bottom: 24px;
+    padding: 15px 0;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease;
+}
+
+.payment-btn {
+    color: white;
+    background: var(--blue-700);
+    box-shadow: 0px 10px 20px hsl(245, 61%, 71%);
+}
+
+.payment-btn:hover {
+    background: var(--blue-700-hover);
+}
+
+.cancel-btn {
+    background: none;
+    color: var(--gray-600);
+}
+
+.cancel-btn:hover {
+    color: var(--blue-950);
+}
+
+@media (max-width: 420px) {
+    body {
+        background-image: url("./images/pattern-background-mobile.svg");
+    }
+
+    .order-summary {
+        padding: 24px;
+    }
+}
